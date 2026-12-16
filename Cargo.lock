@@ -822,12 +822,14 @@ dependencies = [
 
 [[package]]
 name = "nestrs-elasticsearch"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "elasticsearch",
+ "reqwest",
  "serde",
  "serde_json",
  "thiserror",
+ "tokio",
  "url",
 ]
 

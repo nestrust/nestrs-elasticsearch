@@ -1,10 +1,10 @@
 [package]
 name = "nestrs-elasticsearch"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 description = "Rust port of @nestjs/elasticsearch backed by the official elasticsearch Rust client."
 license = "MIT"
-exclude = ["target/", "target-*/", "*-upstream/", "**/target/", "**/target-*/"]
+exclude = ["target/", "target-*/", "*-upstream/", "**/target/", "**/target-*/", "**/node_modules/"]
 readme = "README.md"
 repository = "https://github.com/nestrust/nestrs-elasticsearch"
 homepage = "https://github.com/nestrust/nestrs-elasticsearch"
@@ -15,7 +15,11 @@ name = "elasticsearch_nest"
 
 [dependencies]
 elasticsearch = { version = "9.1.0-alpha.1", default-features = false, features = ["rustls-tls"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 thiserror = "2"
 url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }

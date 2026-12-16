@@ -1,0 +1,144 @@
+{
+  "versions": {
+    "node": "v24.24.0",
+    "client": "8.19.1",
+    "transport": "8.10.1",
+    "undici": "6.25.0"
+  },
+  "timeoutMs": {
+    "default": 5000,
+    "overridden": 100
+  },
+  "responses": {
+    "bulkErrorIds": [
+      "two"
+    ],
+    "ignoredDelete": 404,
+    "propagatedDelete": 400,
+    "withoutProduct": "ProductNotSupportedError"
+  },
+  "requests": [
+    {
+      "method": "HEAD",
+      "path": "/fixture-products",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "PUT",
+      "path": "/fixture-products",
+      "query": {},
+      "body": "{\"mappings\":{\"properties\":{\"name\":{\"type\":\"text\"}}},\"settings\":{\"analysis\":{\"analyzer\":{\"fixture\":{\"type\":\"custom\",\"tokenizer\":\"standard\",\"filter\":[\"lowercase\"]}}}}}",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+      "contentType": "application/vnd.elasticsearch+json; compatible-with=8",
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/fixture-products",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "GET",
+      "path": "/fixture-products/_count",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "POST",
+      "path": "/fixture-products/_search",
+      "query": {},
+      "body": "{\"query\":{\"match\":{\"name\":\"Việt\"}},\"size\":3,\"sort\":[{\"name\":\"asc\"}],\"track_total_hits\":true}",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+      "contentType": "application/vnd.elasticsearch+json; compatible-with=8",
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "POST",
+      "path": "/_bulk",
+      "query": {
+        "refresh": "false"
+      },
+      "body": "{\"index\":{\"_index\":\"fixture-products\",\"_id\":\"one\"}}\n{\"id\":\"one\",\"name\":\"Tiếng Việt\"}\n{\"index\":{\"_index\":\"fixture-products\",\"_id\":\"two\"}}\n{\"id\":\"two\",\"name\":\"fixture\"}\n",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+      "contentType": "application/vnd.elasticsearch+x-ndjson; compatible-with=8",
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/fixture-products/_doc/missing",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/fixture-products/_doc/other-error",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": "ApiKey",
+      "responseProduct": true
+    },
+    {
+      "method": "GET",
+      "path": "/fixture-products/_count",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": "Basic",
+      "responseProduct": true
+    },
+    {
+      "method": "GET",
+      "path": "/fixture-products/_count",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": null,
+      "responseProduct": true
+    },
+    {
+      "method": "GET",
+      "path": "/timeout-fixture/_count",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": null,
+      "responseProduct": true
+    },
+    {
+      "method": "GET",
+      "path": "/no-product/_count",
+      "query": {},
+      "body": "",
+      "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain",
+      "contentType": null,
+      "authorization": null,
+      "responseProduct": false
+    }
+  ]
+}

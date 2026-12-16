@@ -9,3 +9,5 @@
 /credentials/
 /id_ed25519
 /credentials.toml
+
+/tests/fixtures/node-oracle/node_modules/

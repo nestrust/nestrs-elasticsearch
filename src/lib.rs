@@ -23,3 +23,6 @@ pub use interfaces::{
 pub use elasticsearch::{
     Elasticsearch, Error as ElasticsearchClientError, http::transport::Transport,
 };
+
+/// Optional Elasticsearch 8 template REST profile; independent of the legacy Rust SDK API.
+pub mod template_profile;
